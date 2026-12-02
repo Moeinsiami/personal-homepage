@@ -199,14 +199,26 @@
     addEventListener("resize", resize); resize();
 
     addEventListener("pointerdown", e => {
-      if (e.target.closest("a")) return;
-      drops.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (e.target && e.target.closest && e.target.closest("a")) return;
+      drops.push({ x: e.clientX, y: e.clientY, t: null, age: 0, r: 0, fade: 1 });
       if (drops.length > 6) drops.shift();
     });
 
     const draw = (now) => {
+      requestAnimationFrame(draw);
       const t = now * 0.0004;
-      while (drops.length && (now - drops[0].t) / 1000 > DROP_LIFE) drops.shift();
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        if (d.t === null) d.t = now;
+        const age = Math.max(0, (now - d.t) / 1000);
+        if (age >= DROP_LIFE) {
+          drops.splice(i, 1);
+        } else {
+          d.age = age;
+          d.r = age * DROP_SPEED;
+          d.fade = Math.pow(1 - age / DROP_LIFE, 2);
+        }
+      }
       ctx.clearRect(0, 0, W, H);
 
       for (let y = 0; y < rows; y++) {
@@ -220,12 +232,11 @@
 
           for (let k = 0; k < drops.length; k++) {
             const d = drops[k];
-            const age = (now - d.t) / 1000;
             const dx = px - d.x, dy = py - d.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const diff = dist - age * DROP_SPEED;
+            const diff = dist - d.r;
             if (diff > RING * 3 || diff < -RING * 6) continue;
-            const env = Math.exp(-(diff * diff) / (2 * RING * RING)) * Math.pow(1 - age / DROP_LIFE, 2);
+            const env = Math.exp(-(diff * diff) / (2 * RING * RING)) * d.fade;
             const wave = Math.sin(diff * 0.11) * env;
             ox += (dx / (dist || 1)) * wave * 12;
             oy += (dy / (dist || 1)) * wave * 12;
@@ -242,15 +253,13 @@
       }
 
       for (const d of drops) {
-        const age = (now - d.t) / 1000;
-        ctx.strokeStyle = `rgba(147,197,253,${0.3 * Math.pow(1 - age / DROP_LIFE, 2)})`;
+        if (d.r <= 0) continue;
+        ctx.strokeStyle = `rgba(147,197,253,${0.3 * d.fade})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, age * DROP_SPEED, 0, 6.2832);
+        ctx.arc(d.x, d.y, d.r, 0, 6.2832);
         ctx.stroke();
       }
-
-      requestAnimationFrame(draw);
     };
     requestAnimationFrame(draw);
   })();
