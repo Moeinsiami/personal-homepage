@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#030712" />
+<title>~/solve/mind</title>
+<meta name="description" content="Short notes. Things on my mind." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #030712;
+    --ink: #e6efff;
+    --muted: #7d8db3;
+    --line: rgba(96,165,250,.14);
+    --blue: #3b82f6;
+    --blue-2: #60a5fa;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Inter Tight", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .veil {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(60vmax 40vmax at 50% 115%, rgba(29,78,216,.3), transparent 60%),
+      linear-gradient(90deg, rgba(3,7,18,.2), rgba(3,7,18,.82) 30%, rgba(3,7,18,.82) 70%, rgba(3,7,18,.2));
+  }
+
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 680px; margin: 0 auto;
+    padding: clamp(20px, 4vw, 44px) clamp(20px, 4vw, 32px) 80px;
+  }
+  header, footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  a { color: var(--ink); text-decoration: none; }
+  header a, footer a { display: inline-flex; gap: 8px; align-items: center; text-transform: none; letter-spacing: .02em; font-size: 13px; }
+  .arr { color: var(--blue-2); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  header a:hover .arr { transform: translateX(-4px); }
+  footer a:hover .arr { transform: translate(3px,-3px); }
+
+  .intro { margin: clamp(70px, 14vh, 140px) 0 56px; }
+  .intro .tag { font-family: var(--mono); font-size: 12px; color: var(--blue-2); }
+  h1 {
+    margin-top: 14px;
+    font-weight: 300; font-size: clamp(40px, 7vw, 72px);
+    letter-spacing: -.04em; line-height: 1;
+  }
+  h1 b {
+    font-weight: 700;
+    background: linear-gradient(100deg, #93c5fd, var(--blue) 50%, #a5b4fc);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .intro p { margin-top: 16px; color: var(--muted); font-size: 15px; }
+
+  /* entries */
+  .notes { list-style: none; border-top: 1px solid var(--line); }
+  .notes li {
+    display: grid; grid-template-columns: 96px 1fr; gap: 20px;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .notes li::before {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%;
+    background: linear-gradient(90deg, var(--blue-2), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .notes li:hover::before { transform: scaleX(1); }
+  .notes time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 4px; }
+  .notes p { font-size: 18px; line-height: 1.55; font-weight: 400; color: #d4e1fb; }
+  .notes p em { color: var(--blue-2); font-style: normal; }
+
+  footer { margin-top: 64px; }
+  .contact { display: flex; align-items: center; gap: 16px; }
+  footer a.mail { font-weight: 700; font-size: 15px; color: #fff; border-bottom: 1px solid rgba(96,165,250,.4); padding-bottom: 2px; transition: border-color .3s; }
+  footer a.mail:hover { border-color: var(--blue-2); }
+  .sep { width: 1px; height: 16px; background: rgba(125,141,179,.35); }
+  footer a.icon { color: var(--muted); transition: color .3s, transform .3s; }
+  footer a.icon:hover { color: var(--blue-2); transform: translateY(-2px); }
+  footer a.icon svg { width: 17px; height: 17px; }
+
+  .in { opacity: 0; transform: translateY(12px); filter: blur(5px);
+        animation: in 1s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes in { to { opacity: 1; transform: none; filter: none; } }
+
+  @media (max-width: 560px) {
+    .wrap { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(56px, env(safe-area-inset-bottom)); }
+    .veil { background:
+      radial-gradient(60vmax 40vmax at 50% 115%, rgba(29,78,216,.3), transparent 60%),
+      rgba(3,7,18,.78); }
+    header a { padding: 8px 0; }
+    .intro { margin: 56px 0 36px; }
+    h1 { font-size: clamp(38px, 12vw, 56px); }
+    .notes li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .notes p { font-size: 17px; }
+    footer { flex-direction: column-reverse; gap: 18px; }
+    footer a.mail { font-size: 16px; }
+    footer a.icon { padding: 8px; }
+    footer a.icon svg { width: 20px; height: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .in { opacity: 1; transform: none; filter: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+<div class="veil"></div>
+
+<div class="wrap">
+  <header class="in">
+    <a href="index.html"><span class="arr">←</span> back</a>
+    <span>~/mind</span>
+  </header>
+
+  <section class="intro in" style="animation-delay:.15s">
+    <div class="tag">$ cat thoughts.log</div>
+    <h1>In my <b>mind.</b></h1>
+    <p>Short notes. Unpolished on purpose.</p>
+  </section>
+
+  <!--
+    ADD A NEW THOUGHT: copy one <li> block below and paste it at the TOP of the list.
+    <li>
+      <time>2026.12.02</time>
+      <p>Your sentence here. Wrap a word in <em>em</em> to highlight it in blue.</p>
+    </li>
+  -->
+  <ol class="notes">
+    <li>
+      <time>2026.12.02</time>
+      <p>Most bugs aren't hard. They're just <em>far</em> from where you're looking.</p>
+    </li>
+    <li>
+      <time>2026.11.24</time>
+      <p>If you can't explain the problem in one sentence, you're not ready to write code for it.</p>
+    </li>
+    <li>
+      <time>2026.11.15</time>
+      <p>Complexity is a loan. Someone always pays it back — usually <em>at 3 a.m.</em></p>
+    </li>
+    <li>
+      <time>2026.11.03</time>
+      <p>A good abstraction removes decisions. A bad one just hides them.</p>
+    </li>
+  </ol>
+
+  <footer>
+    <span>© <span id="y"></span></span>
+    <div class="contact">
+      <a class="mail" href="mailto:hello@example.com?subject=Re%3A%20a%20thought%20on%20your%20mind">hello@example.com <span class="arr">↗</span></a>
+      <span class="sep"></span>
+      <a class="icon" href="https://github.com/your-username" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.690-1.28-1.69-1.05-.72.08-.7.08-.7 1.160.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.680 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <a class="icon" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.410v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  // stagger entries in
+  document.querySelectorAll(".notes li").forEach((li, i) => {
+    li.classList.add("in");
+    li.style.animationDelay = (0.3 + i * 0.08) + "s";
+  });
+
+  /* ---- same flowing dot-wave field, calmer ---- */
+  (() => {
+    const c = document.getElementById("field");
+    const ctx = c.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H, dpr, cols, rows, gap;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W < 600 ? 22 : 28;
+      cols = Math.ceil(W / gap) + 2;
+      rows = Math.ceil(H / gap) + 2;
+    };
+    addEventListener("resize", resize); resize();
+
+    const draw = (t) => {
+      t *= 0.00025;
+      ctx.clearRect(0, 0, W, H);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const px = x * gap - gap / 2, py = y * gap - gap / 2;
+          const nx = x * 0.12, ny = y * 0.12;
+          let v = Math.sin(nx + t * 2.0) + Math.sin(ny * 1.3 - t * 1.6)
+                + Math.sin((nx + ny) * 0.7 + t * 1.2) + Math.sin(Math.hypot(nx - 6, ny - 4) * 0.9 - t * 2.4);
+          v = (v + 4) / 8;
+          const ox = Math.sin(ny + t * 3) * 3 * v, oy = Math.cos(nx + t * 3) * 3 * v;
+          const r = 0.4 + v * v * 1.7;
+          const a = 0.05 + Math.pow(v, 3) * 0.6;
+          ctx.fillStyle = v > 0.82 ? `rgba(165,200,255,${a})` : `rgba(59,130,246,${a})`;
+          ctx.beginPath();
+          ctx.arc(px + ox, py + oy, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
