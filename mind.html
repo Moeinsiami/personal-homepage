@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#030712" />
-<title>~/solve/mind</title>
+<title>~/mind — Moein Siami</title>
 <meta name="description" content="Short notes. Things on my mind." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +24,8 @@
   body {
     background: var(--bg); color: var(--ink);
     font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
     min-height: 100vh;
   }
   canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
@@ -99,20 +101,16 @@
     .wrap { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(56px, env(safe-area-inset-bottom)); }
     .veil { background:
       radial-gradient(60vmax 40vmax at 50% 115%, rgba(29,78,216,.3), transparent 60%),
-      rgba(3,7,18,.78); }
+      rgba(3,7,18,.72); }
     header a { padding: 8px 0; }
     .intro { margin: 56px 0 36px; }
     h1 { font-size: clamp(38px, 12vw, 56px); }
     .notes li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
     .notes p { font-size: 17px; }
     footer { flex-direction: column-reverse; gap: 18px; }
-    footer a.mail { font-size: 16px; }
+    footer a.mail { font-size: 15px; }
     footer a.icon { padding: 8px; }
     footer a.icon svg { width: 20px; height: 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .in { opacity: 1; transform: none; filter: none; }
   }
 </style>
 </head>
@@ -161,13 +159,13 @@
   <footer>
     <span>© <span id="y"></span></span>
     <div class="contact">
-      <a class="mail" href="mailto:hello@example.com?subject=Re%3A%20a%20thought%20on%20your%20mind">hello@example.com <span class="arr">↗</span></a>
+      <a class="mail" href="mailto:moeinsiami.dev@gmail.com?subject=Re%3A%20a%20thought%20on%20your%20mind">moeinsiami.dev@gmail.com <span class="arr">↗</span></a>
       <span class="sep"></span>
-      <a class="icon" href="https://github.com/your-username" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.690-1.28-1.69-1.05-.72.08-.7.08-.7 1.160.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.680 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      <a class="icon" href="https://github.com/Moeinsiami" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
       </a>
-      <a class="icon" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.410v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <a class="icon" href="https://www.linkedin.com/in/moeinsiami/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
       </a>
     </div>
   </footer>
@@ -176,18 +174,18 @@
 <script>
   document.getElementById("y").textContent = new Date().getFullYear();
 
-  // stagger entries in
   document.querySelectorAll(".notes li").forEach((li, i) => {
     li.classList.add("in");
     li.style.animationDelay = (0.3 + i * 0.08) + "s";
   });
 
-  /* ---- same flowing dot-wave field, calmer ---- */
+  /* ---- flowing dot-wave field + water drops (calmer) ---- */
   (() => {
     const c = document.getElementById("field");
     const ctx = c.getContext("2d");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W, H, dpr, cols, rows, gap;
+    const drops = [];
+    const DROP_LIFE = 2.4, DROP_SPEED = 300, RING = 26;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -200,9 +198,17 @@
     };
     addEventListener("resize", resize); resize();
 
-    const draw = (t) => {
-      t *= 0.00025;
+    addEventListener("pointerdown", e => {
+      if (e.target.closest("a")) return;
+      drops.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (drops.length > 6) drops.shift();
+    });
+
+    const draw = (now) => {
+      const t = now * 0.0004;
+      while (drops.length && (now - drops[0].t) / 1000 > DROP_LIFE) drops.shift();
       ctx.clearRect(0, 0, W, H);
+
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const px = x * gap - gap / 2, py = y * gap - gap / 2;
@@ -210,7 +216,22 @@
           let v = Math.sin(nx + t * 2.0) + Math.sin(ny * 1.3 - t * 1.6)
                 + Math.sin((nx + ny) * 0.7 + t * 1.2) + Math.sin(Math.hypot(nx - 6, ny - 4) * 0.9 - t * 2.4);
           v = (v + 4) / 8;
-          const ox = Math.sin(ny + t * 3) * 3 * v, oy = Math.cos(nx + t * 3) * 3 * v;
+          let ox = Math.sin(ny + t * 3) * 4 * v, oy = Math.cos(nx + t * 3) * 4 * v;
+
+          for (let k = 0; k < drops.length; k++) {
+            const d = drops[k];
+            const age = (now - d.t) / 1000;
+            const dx = px - d.x, dy = py - d.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const diff = dist - age * DROP_SPEED;
+            if (diff > RING * 3 || diff < -RING * 6) continue;
+            const env = Math.exp(-(diff * diff) / (2 * RING * RING)) * Math.pow(1 - age / DROP_LIFE, 2);
+            const wave = Math.sin(diff * 0.11) * env;
+            ox += (dx / (dist || 1)) * wave * 12;
+            oy += (dy / (dist || 1)) * wave * 12;
+            v = Math.min(1, v + env * 0.75);
+          }
+
           const r = 0.4 + v * v * 1.7;
           const a = 0.05 + Math.pow(v, 3) * 0.6;
           ctx.fillStyle = v > 0.82 ? `rgba(165,200,255,${a})` : `rgba(59,130,246,${a})`;
@@ -219,7 +240,17 @@
           ctx.fill();
         }
       }
-      if (!reduce) requestAnimationFrame(draw);
+
+      for (const d of drops) {
+        const age = (now - d.t) / 1000;
+        ctx.strokeStyle = `rgba(147,197,253,${0.3 * Math.pow(1 - age / DROP_LIFE, 2)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, age * DROP_SPEED, 0, 6.2832);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
     };
     requestAnimationFrame(draw);
   })();
