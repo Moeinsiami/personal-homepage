@@ -1,80 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="260" viewBox="0 0 800 260" role="img" aria-label="Animated ASCII ocean">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160" role="img" aria-label="Calm ASCII ocean">
   <style>
-    text { font-family: 'Courier New', Consolas, Menlo, monospace; font-size: 14px; white-space: pre; }
-    .star { fill: #ffffff; animation: twinkle 3s ease-in-out infinite; }
-    .s2 { animation-delay: .8s; } .s3 { animation-delay: 1.6s; } .s4 { animation-delay: 2.3s; }
-    .moon { fill: #f6e7a8; }
-    .boat { fill: #f2f2f2; animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-    .w1 { fill: #d6ecff; animation: left 9s linear infinite; }
-    .w2 { fill: #8fc6f2; animation: right 12s linear infinite; }
-    .w3 { fill: #4f94cc; animation: left 16s linear infinite; }
-    .w4 { fill: #2f6ea6; animation: right 22s linear infinite; }
-    .fish { fill: #ffb86b; animation: swimR 14s linear infinite; }
-    .fish2 { fill: #ff7b9c; animation: swimL 18s linear infinite; animation-delay: -6s; }
-    .bubble { fill: #9fd3ff; animation: rise 4s ease-in infinite; }
-    .b2 { animation-delay: 1.3s; } .b3 { animation-delay: 2.6s; }
-    .bed { fill: #6b5a3e; }
-    @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
-    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(5px) rotate(3deg); } }
-    @keyframes left { from { transform: translateX(0); } to { transform: translateX(-800px); } }
+    text { font-family: 'Courier New', Consolas, Menlo, monospace; font-size: 15px; white-space: pre; }
+    .row { animation: swell 8s ease-in-out infinite; }
+    .r2 { animation-delay: -2s; } .r3 { animation-delay: -4s; } .r4 { animation-delay: -6s; }
+    .w1 { fill: #6FA8E8; animation: left 40s linear infinite; }
+    .w2 { fill: #3D86D9; animation: right 55s linear infinite; }
+    .w3 { fill: #1B6AC9; animation: left 70s linear infinite; }
+    .w4 { fill: #0A4F9E; animation: right 90s linear infinite; }
+    @keyframes left  { from { transform: translateX(0); }      to { transform: translateX(-800px); } }
     @keyframes right { from { transform: translateX(-800px); } to { transform: translateX(0); } }
-    @keyframes swimR { from { transform: translateX(-60px); } to { transform: translateX(860px); } }
-    @keyframes swimL { from { transform: translateX(860px); } to { transform: translateX(-60px); } }
-    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+    @keyframes swell { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
   </style>
 
-  <rect width="800" height="260" rx="12" fill="#0b1d33"/>
+  <rect width="800" height="160" rx="12" fill="#EEF5FD"/>
 
-  <!-- sky -->
-  <text class="star" x="60" y="30">*</text>
-  <text class="star s2" x="170" y="55">.</text>
-  <text class="star s3" x="250" y="25">+</text>
-  <text class="star s4" x="520" y="40">*</text>
-  <text class="star s2" x="600" y="22">.</text>
-  <text class="star s3" x="740" y="60">+</text>
-  <text class="star s4" x="110" y="80">.</text>
-  <text class="star" x="460" y="70">.</text>
-
-  <g class="moon" xml:space="preserve">
-    <text x="660" y="30">  .-.</text>
-    <text x="660" y="46"> (   )</text>
-    <text x="660" y="62">  `-'</text>
+  <!-- two identical copies per row, shifted by one width, for a seamless loop -->
+  <g class="row">
+    <g class="w1" xml:space="preserve">
+      <text x="0" y="45" textLength="800" lengthAdjust="spacingAndGlyphs">_.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-.</text>
+      <text x="800" y="45" textLength="800" lengthAdjust="spacingAndGlyphs">_.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-.</text>
+    </g>
   </g>
-
-  <!-- boat -->
-  <g class="boat" xml:space="preserve">
-    <text x="350" y="58">      |\</text>
-    <text x="350" y="74">      | \</text>
-    <text x="350" y="90">      |  \</text>
-    <text x="350" y="106">      |___\</text>
-    <text x="350" y="122">  \=========/</text>
-    <text x="350" y="134">   \_______/</text>
+  <g class="row r2">
+    <g class="w2" xml:space="preserve">
+      <text x="0" y="75" textLength="800" lengthAdjust="spacingAndGlyphs">~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-</text>
+      <text x="800" y="75" textLength="800" lengthAdjust="spacingAndGlyphs">~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-~~-._.-</text>
+    </g>
   </g>
-
-  <!-- waves: two identical copies per row, shifted by one width, for a seamless loop -->
-  <g class="w1" xml:space="preserve">
-    <text x="0" y="140" textLength="800" lengthAdjust="spacingAndGlyphs">_.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-.</text>
-    <text x="800" y="140" textLength="800" lengthAdjust="spacingAndGlyphs">_.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-._.-~'~-.</text>
+  <g class="row r3">
+    <g class="w3" xml:space="preserve">
+      <text x="0" y="105" textLength="800" lengthAdjust="spacingAndGlyphs"> ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~  </text>
+      <text x="800" y="105" textLength="800" lengthAdjust="spacingAndGlyphs"> ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~  </text>
+    </g>
   </g>
-  <g class="w2" xml:space="preserve">
-    <text x="0" y="158" textLength="800" lengthAdjust="spacingAndGlyphs">^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~</text>
-    <text x="800" y="158" textLength="800" lengthAdjust="spacingAndGlyphs">^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~^~~^~~^~</text>
+  <g class="row r4">
+    <g class="w4" xml:space="preserve">
+      <text x="0" y="135" textLength="800" lengthAdjust="spacingAndGlyphs">   ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~   </text>
+      <text x="800" y="135" textLength="800" lengthAdjust="spacingAndGlyphs">   ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~      ~   </text>
+    </g>
   </g>
-  <g class="w3" xml:space="preserve">
-    <text x="0" y="176" textLength="800" lengthAdjust="spacingAndGlyphs"> ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~  </text>
-    <text x="800" y="176" textLength="800" lengthAdjust="spacingAndGlyphs"> ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~   ~  ~~  </text>
-  </g>
-  <g class="w4" xml:space="preserve">
-    <text x="0" y="194" textLength="800" lengthAdjust="spacingAndGlyphs">  .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~ </text>
-    <text x="800" y="194" textLength="800" lengthAdjust="spacingAndGlyphs">  .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~   .   ~ </text>
-  </g>
-
-  <!-- sea life -->
-  <text class="fish" x="0" y="214">&gt;&lt;&gt;</text>
-  <text class="fish2" x="0" y="230">&lt;&gt;&lt;</text>
-  <text class="bubble" x="220" y="240">o</text>
-  <text class="bubble b2" x="228" y="240">.</text>
-  <text class="bubble b3" x="560" y="240">o</text>
-
-  <text class="bed" x="0" y="252" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">,  ;  '  ,   _/\_  .  ;  ,  '   .  ,  ;   /\/\  ,  '  .  ;  ,   '  .  _/\_  ;  ,  '  .  ,  ;  </text>
 </svg>
