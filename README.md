@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./assets/ocean.svg" alt="Animated ASCII ocean" width="100%">
+</div>
+
 ## Adding a Thought
 
 Open [`mind.html`](./mind.html) and paste a new `<li>` block at the top of `<ol class="notes">`:
